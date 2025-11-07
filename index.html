@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Feedback Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#000000">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>College Feedback Portal</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+            <a href="#"><i class="fas fa-info-circle"></i> About</a>
+            <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="data.html"><i class="fas fa-database"></i> Data</a>
+            <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </div>
+    
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Feedback Site</h1>
+            <p class="hero-subtitle">Your voice matters! Share your feedback to help us improve your college experience.</p>
+            <div class="hero-buttons">
+                <a href="#feedbackForm" class="btn primary-btn"><i class="fas fa-paper-plane"></i> Submit Feedback</a>
+                <a href="#" class="btn secondary-btn"><i class="fas fa-info-circle"></i> Learn More</a>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="form-header">
+            <h1>Teacher Evaluation Form</h1>
+            <p class="subtitle">Help us improve teaching quality by evaluating your instructors</p>
+            <div class="decoration-line"></div>
+        </div>
+        <div class="form-container">
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> Full Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> College Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your college email" required>
+            </div>
+            <div class="form-group">
+                <label for="student_id"><i class="fas fa-id-card"></i> Student ID:</label>
+                <input type="text" id="student_id" name="student_id" placeholder="Enter your student ID" required>
+            </div>
+            <div class="form-group">
+                <label for="department"><i class="fas fa-building"></i> Department:</label>
+                <select id="department" name="department" required>
+                    <option value="">Select your department</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Business">Business</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Science">Science</option>
+                    <option value="Medicine">Medicine</option>
+                    <option value="Law">Law</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="year"><i class="fas fa-calendar-alt"></i> Year of Study:</label>
+                <select id="year" name="year" required>
+                    <option value="">Select your year</option>
+                    <option value="1">First Year</option>
+                    <option value="2">Second Year</option>
+                    <option value="3">Third Year</option>
+                    <option value="4">Fourth Year</option>
+                    <option value="5+">Fifth Year or Above</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="teacher_name"><i class="fas fa-chalkboard-teacher"></i> Teacher Name:</label>
+                <input type="text" id="teacher_name" name="teacher_name" placeholder="Enter teacher's full name" required>
+            </div>
+            <div class="form-group">
+                <label for="course_code"><i class="fas fa-book"></i> Course Code:</label>
+                <input type="text" id="course_code" name="course_code" placeholder="Enter course code (e.g., CS101)" required>
+            </div>
+            <div class="form-group">
+                <label for="feedback_type"><i class="fas fa-tag"></i> Evaluation Category:</label>
+                <select id="feedback_type" name="feedback_type" required>
+                    <option value="">Select a category</option>
+                    <option value="Teaching Quality">Teaching Quality</option>
+                    <option value="Course Content">Course Content</option>
+                    <option value="Grading Fairness">Grading Fairness</option>
+                    <option value="Availability">Availability & Support</option>
+                    <option value="Communication Skills">Communication Skills</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="subject"><i class="fas fa-heading"></i> Feedback Title:</label>
+                <input type="text" id="subject" name="subject" placeholder="Brief title for your evaluation" required>
+            </div>
+            <div class="form-group">
+                <label for="message"><i class="fas fa-comment-alt"></i> Teacher Evaluation:</label>
+                <textarea id="message" name="message" rows="5" placeholder="Please provide specific details about your experience with this teacher..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="suggestions"><i class="fas fa-lightbulb"></i> Suggestions for the Teacher:</label>
+                <textarea id="suggestions" name="suggestions" rows="3" placeholder="How could this teacher improve their teaching?"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="rating">Teacher Rating:</label>
+                <div class="rating-container">
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5" required>
+                        <label for="star5"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1"><i class="fas fa-star"></i></label>
+                    </div>
+                    <span class="rating-text">Select a rating</span>
+                </div>
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="anonymous" name="anonymous">
+                <label for="anonymous" class="checkbox-label">Submit anonymously (your name and ID will not be recorded)</label>
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="follow_up" name="follow_up">
+                <label for="follow_up" class="checkbox-label">I would like to be contacted regarding my feedback</label>
+            </div>
+            <button type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Submit Feedback</button>
+        </form>
+        </div>
+    </div>
+
+    <div id="successMessage" class="success-message">
+        <div class="success-content">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h2>Thank You for Your Feedback!</h2>
+            <p>Your input is valuable to us and will help improve the college experience for everyone.</p>
+            <p class="reference-number">Reference #: <span id="referenceNumber"></span></p>
+            <button id="closeBtn">Close</button>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-university"></i> College Feedback Portal</h3>
+                <p>Your voice matters in shaping our institution's future.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 College Feedback Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

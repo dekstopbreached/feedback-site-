@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Data | College Feedback Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#000000">
+    <style>
+        .data-container {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+        }
+        
+        .data-table th {
+            background-color: #e91e63;
+            color: #fff;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+        
+        .data-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .data-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .search-box {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 300px;
+            font-size: 14px;
+        }
+        
+        .data-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .data-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .refresh-btn {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .export-btn {
+            background-color: #2196f3;
+            color: white;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 5px;
+        }
+        
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            color: #333;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .pagination button.active {
+            background-color: #e91e63;
+            color: #fff;
+            border-color: #e91e63;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            font-style: italic;
+        }
+        
+        .rating-display {
+            color: #e91e63;
+        }
+        
+        .comments-cell {
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <i class="fas fa-university"></i>
+            <span>College Feedback Portal</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="#"><i class="fas fa-info-circle"></i> About</a>
+            <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="data.html" class="active"><i class="fas fa-database"></i> Data</a>
+            <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="form-header">
+            <h1>Feedback Data</h1>
+            <p class="subtitle">View and manage all submitted feedback</p>
+            <div class="decoration-line"></div>
+        </div>
+        
+        <div class="data-container">
+            <div class="data-controls">
+                <input type="text" class="search-box" placeholder="Search feedback..." id="searchInput">
+                <div class="data-actions">
+                    <button class="data-btn refresh-btn" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="data-btn export-btn" id="exportBtn">
+                        <i class="fas fa-file-export"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+            
+            <table class="data-table" id="feedbackTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Student</th>
+                        <th>Department</th>
+                        <th>Evaluation Type</th>
+                        <th>Teacher & Course</th>
+                        <th>Rating</th>
+                        <th>Reference #</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data will be loaded here via JavaScript -->
+                </tbody>
+            </table>
+            
+            <div class="no-data" id="noDataMessage">
+                <i class="fas fa-database fa-3x"></i>
+                <p>No feedback data available yet</p>
+            </div>
+            
+            <div class="csv-info" style="margin-top: 30px; padding: 15px; background-color: #f9f9f9; border-radius: 5px; border-left: 4px solid #e91e63;">
+                <h3 style="color: #333; margin-top: 0;"><i class="fas fa-info-circle"></i> Using CSV Data for Teacher Evaluations</h3>
+                <p>The exported CSV file contains comprehensive teacher evaluation data that can be used for performance reviews:</p>
+                <ul style="margin-left: 20px;">
+                    <li>Download the CSV by clicking the <strong>Export CSV</strong> button above</li>
+                    <li>Open the file in Excel, Google Sheets, or any spreadsheet software</li>
+                    <li>Use filters to sort by Teacher Name, Course Code, or Rating</li>
+                    <li>Create pivot tables to analyze teaching performance across departments</li>
+                    <li>Generate term-by-term reports to track teaching improvement</li>
+                    <li>Identify areas where teachers excel or need additional support</li>
+                    <li>Compare student feedback across different courses taught by the same teacher</li>
+                </ul>
+                <p><strong>Note:</strong> A backup copy of the CSV is also saved in your browser's storage for easy access.</p>
+            </div>
+            
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be generated via JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-university"></i> College Feedback Portal</h3>
+                <p>Your voice matters in shaping our institution's future.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="data.html">Data</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 College Feedback Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+</body>
+</html>
